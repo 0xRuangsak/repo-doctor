@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["fixtures", ".git", "node_modules", ".venv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["skills", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

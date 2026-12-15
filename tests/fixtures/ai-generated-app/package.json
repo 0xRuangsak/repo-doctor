@@ -1,0 +1,9 @@
+{
+  "name": "todo-api",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "*",
+    "lodash": "^4.17.21",
+    "left-pad": "1.3.0"
+  }
+}

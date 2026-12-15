@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+.env
+# The weak-CI fixture commits a fake env file so discovery tests have it after checkout.
+!tests/fixtures/**/.env
+node_modules/
+dist/

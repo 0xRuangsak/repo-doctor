@@ -1,0 +1,15 @@
+name: deploy
+on:
+  pull_request_target:
+    branches: [main]
+permissions: write-all
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install
+        run: npm install
+        continue-on-error: true
+      - name: ship
+        run: echo ship
