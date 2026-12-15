@@ -40,7 +40,7 @@ npx skills add 0xRuangsak/repo-doctor --skill repo-doctor -a claude-code -a code
 
 Add `-g` to install for every project instead of the current one. Add `-y` to skip prompts. The default method symlinks Claude Code at `.claude/skills/repo-doctor` to the shared copy in `.agents/skills/repo-doctor`. Codex and Cursor read that shared copy. Pass `--copy` to copy the files instead.
 
-That GitHub command reads the default branch. It installs this skill once the release is on `main`. Until then, clone the repository and point the CLI at the local checkout:
+That command reads the default branch. It was run against `https://github.com/0xRuangsak/repo-doctor.git` on 15 December 2026 after this release was on `main`: `--list` found only `repo-doctor`, and the install above wrote `.agents/skills/repo-doctor` with Claude Code symlinked to it. `skills-ref validate` passed on that installed copy. To install from a local checkout instead:
 
 ```bash
 npx skills add /path/to/repo-doctor --skill repo-doctor -a claude-code -a codex -a cursor
@@ -64,8 +64,8 @@ You do not need every destination. Use the ones for the agents you run. Current 
 Verified on Linux, 15 December 2026, in the environment that prepared this release:
 
 - `skills-ref` 0.1.0, installed from [agentskills](https://github.com/agentskills/agentskills) commit `83021e2be457a9b6679148719c1f6074f0ad975e`, reported `Valid skill: skills/repo-doctor`.
-- `npx skills add <this-checkout> --list --skill repo-doctor` found one skill, `repo-doctor`, and did not list the fixture tree.
-- The same CLI with `-a claude-code -a codex -a cursor -y` installed `.agents/skills/repo-doctor` and a symlink at `.claude/skills/repo-doctor`. The summary named Codex and Cursor as the universal consumers of `.agents/skills`. A second run with `--copy` wrote real directories at both paths. The installed tree contained `SKILL.md`, `scripts/`, and `references/` only.
+- `npx skills add 0xRuangsak/repo-doctor --skill repo-doctor --list` against GitHub `main` found one skill, `repo-doctor`. The same command with `-a claude-code -a codex -a cursor -y` installed `.agents/skills/repo-doctor` and symlinked `.claude/skills/repo-doctor` to it. `skills-ref validate` passed on that copy.
+- The same CLI against a local checkout, with `--copy`, wrote real directories at both `.agents/skills/repo-doctor` and `.claude/skills/repo-doctor`. The installed tree contained `SKILL.md`, `scripts/`, and `references/` only. `--list` on the local checkout did not list the fixture tree.
 - The four `cp -R` commands above were run into a temporary home directory. Each destination had `SKILL.md` and `scripts/discover.py`.
 - `python3 -m pytest` and `python3 -m ruff check skills tests` passed. The commands and fixture results are in [Validation](#validation) below.
 
